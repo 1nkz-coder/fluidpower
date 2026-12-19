@@ -39,7 +39,7 @@ from . import (
 )
 from .fluids import HydraulicFluid
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 __author__ = "Brakohiapa Amoako Kofi"
 
 __all__ = [

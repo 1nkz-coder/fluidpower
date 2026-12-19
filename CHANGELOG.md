@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 (2026-12-19)
+
+- Release for Zenodo archiving (DOI). No code changes from 1.0.0.
+
 ## 1.0.0 (2026-12-19)
 
 First release.

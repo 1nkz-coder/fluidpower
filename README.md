@@ -115,7 +115,7 @@ If you use `fluidpower` in research or teaching, please cite it. GitHub's
 "Cite this repository" button uses [`CITATION.cff`](CITATION.cff):
 
 > Brakohiapa, A. K. (2026). *fluidpower: hydraulic and pneumatic fluid power
-> calculations in Python* (Version 1.0.0) [Computer software].
+> calculations in Python* (Version 1.0.1) [Computer software].
 > https://github.com/1nkz-coder/fluidpower
 
 ## License
