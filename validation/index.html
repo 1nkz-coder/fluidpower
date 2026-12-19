@@ -1,0 +1,663 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Hydraulic and pneumatic fluid power calculations in Python">
+      
+      
+        <meta name="author" content="Brakohiapa Amoako Kofi">
+      
+      
+      
+        <link rel="prev" href="../getting-started/">
+      
+      
+        <link rel="next" href="../api/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Validation - fluidpower</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#validation" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="fluidpower" class="md-header__button md-logo" aria-label="fluidpower" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            fluidpower
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Validation
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/1nkz-coder/fluidpower" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="fluidpower" class="md-nav__button md-logo" aria-label="fluidpower" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    fluidpower
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/1nkz-coder/fluidpower" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validation
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-each-module-is-checked-against" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What each module is checked against
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#notes-on-data-and-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Notes on data and models
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#book-rounding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Book rounding
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-each-module-is-checked-against" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What each module is checked against
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#notes-on-data-and-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Notes on data and models
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#book-rounding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Book rounding
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="validation">Validation</h1>
+<p><code>fluidpower</code> is tested at three levels:</p>
+<ol>
+<li><strong>Analytical identities</strong>: closed-form results the code must reproduce
+   exactly (narrow-gap annulus against the exact annulus solution, Darcy with
+   <code>64/Re</code> against Hagen–Poiseuille, Borda–Carnot expansion loss, energy as
+   the integral of p dV).</li>
+<li><strong>Independent numerical checks</strong>: a second method computes the same
+   quantity (numerical derivatives of valve flow against Merritt's Kq and Kc,
+   a state-space model against the transfer function, a nonlinear simulation
+   against closed-form steady speed and natural frequency, nitrogen against
+   the reference equation of state).</li>
+<li><strong>Published worked examples</strong> from Esposito, <em>Fluid Power with
+   Applications</em> (example numbers as in the 6th and 7th editions), the ASTM
+   D2270 standard, the ISO 4406 standard and the NPTEL <em>Fluid Power Control</em>
+   course.</li>
+</ol>
+<p>Run everything with <code>pytest</code>. CI runs the suite on Windows, macOS and Linux
+for Python 3.10 to 3.13, together with <code>ruff</code> and <code>mypy</code>.</p>
+<h2 id="what-each-module-is-checked-against">What each module is checked against</h2>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fluids</code></td>
+<td>Walther line through both data points, exact inverse, straight line in log-log coordinates; ASTM D341 low-viscosity term; <strong>ASTM D2270 worked example (U 73.30, Y 8.86 cSt → VI 92)</strong>; VI = 0 at L and 100 at H; procedure A/B round trips; ISO VG 46 VI 100 gives 6.76 cSt at 100 C (commercial oils 6.7–6.9); density derivative equals 1/K; thin-tube limit E t/D; effective bulk modulus against the numerical derivative of the mixture volume and against Merritt's formula</td>
+</tr>
+<tr>
+<td><code>orifices</code></td>
+<td><strong>Esposito 8-4</strong> (252 gpm) and <strong>8-5</strong> (Cv 2.37); Cv ↔ Kv (0.865); inverse functions; laminar-turbulent orifice continuous at Re_t = (Cd/δ)², linear in Δp below it</td>
+</tr>
+<tr>
+<td><code>leakage</code></td>
+<td>Narrow annulus against the exact concentric-annulus solution (0.1 %); eccentric factor 2.5; Couette term; plates = annulus of width πD; capillary = Darcy with 64/Re; radial disc flow by integration</td>
+</tr>
+<tr>
+<td><code>lines</code></td>
+<td><strong>Esposito 4-1, 4-2</strong> (Re 774, 250), <strong>4-3</strong> (154 ft, 60 psi), <strong>4-4</strong> (326.5 m, 28.7 bar), <strong>4-5</strong> (f = 0.042, 0.036 from the Moody chart), <strong>4-6, 4-7</strong> (globe and gate valve losses), <strong>4-8</strong> (equivalent length 12.3 ft), <strong>4-9</strong> (motor inlet pressure 260 psi), <strong>10-1, 10-2</strong> (line ID 0.783 in, 20.4 mm), <strong>10-3</strong> (working pressure 1232 psi), <strong>10-5</strong> (47.4 and 79.0 bar); Colebrook smooth-pipe value at Re 1e5; Haaland and Swamee–Jain within 3 % of Colebrook; continuity through the transition region; Lamé tends to Barlow for thin walls</td>
+</tr>
+<tr>
+<td><code>pumps</code></td>
+<td><strong>Esposito 5-1 to 5-8</strong> (gear, vane and axial-piston displacement and flow, power saved by pressure compensation, overall efficiency), <strong>7-1 to 7-7</strong> (motor speed, torque, power, efficiencies, hydrostatic transmissions in US and SI units); overall efficiency = power ratio; Wilson model efficiencies, analytical best-efficiency speed checked numerically, least-squares fit recovers the coefficients exactly</td>
+</tr>
+<tr>
+<td><code>cylinders</code></td>
+<td><strong>Esposito 6-1</strong> (extend/retract pressure, speed, power), <strong>6-2 to 6-4</strong> (friction, incline and acceleration loads), <strong>6-5</strong> (lever classes), <strong>6-6</strong> (cushion pressure 856 psi), <strong>9-1</strong> (regenerative circuit), <strong>9-2</strong> (punching circuit valve settings), <strong>8-6</strong> (Cv for a cylinder speed), <strong>11-1</strong> (intensifier); flow continuity; Euler for four end conditions; Johnson meets Euler at the transition slenderness</td>
+</tr>
+<tr>
+<td><code>circuits</code></td>
+<td><strong>Esposito 9-4</strong> (meter-in speed 14.5 in/s); meter-out pressure intensification and force balance; bleed-off speed falls with load</td>
+</tr>
+<tr>
+<td><code>valves</code></td>
+<td><strong>Esposito 8-1</strong> (cracking 667 psi, full flow 1000 psi), <strong>8-2, 8-3</strong> (relief power loss), <strong>9-3</strong> (spring rate 3400 lb/in, preload 0.275 in); spool Kq, Kc against numerical derivatives; open-centre null coefficients against Merritt's closed form; maximum load power at 2ps/3; steady flow force = jet momentum flux; compensated flow constant above the setting</td>
+</tr>
+<tr>
+<td><code>accumulators</code></td>
+<td><strong>NPTEL Lecture 29 example</strong> (13.3 L); round trips between gas volume and usable volume for isothermal, adiabatic and mixed cycles; pVⁿ constant along each process; stored energy against numerical integration; <strong>nitrogen Z within 0.02 % of the Span et al. (2000) reference equation</strong> (CoolProp) at 64 states from 215 to 390 K and 0.2 to 69 MPa; real-gas sizing within 0.1 % of a CoolProp density calculation</td>
+</tr>
+<tr>
+<td><code>thermal</code></td>
+<td><strong>Esposito 11-2, 11-3</strong> (oil temperature rise, 127.9 F and 54.3 C), <strong>11-4, 11-5</strong> (heat exchanger ratings 21 565 Btu/h and 6.41 kW); transient oil temperature satisfies the energy balance</td>
+</tr>
+<tr>
+<td><code>contamination</code></td>
+<td><strong>ISO 4406 example: 2136/463/63 particles per mL → 18/16/13</strong>; scale-number boundaries ("up to and including"); beta ratio and efficiency relations</td>
+</tr>
+<tr>
+<td><code>pneumatics</code></td>
+<td><strong>Esposito 13-1 to 13-5</strong> (gas laws), <strong>13-6</strong> (free air 275 cfm), <strong>13-7</strong> (receivers 659.7 and 494.8 gal), <strong>13-8</strong> (compressor 24 hp), <strong>13-10, 13-11</strong> (air Cv: 341 scfm, Cv 1.38), <strong>13-12, 13-13</strong> (cylinder air consumption); ISO 6358 continuity at b, zero at p2 = p1, reversal, ellipse at b = 0.528; series solution self-consistent and choked chains independent of back pressure; many-stage compression tends to isothermal</td>
+</tr>
+<tr>
+<td><code>dynamics</code></td>
+<td>Position of minimum cylinder stiffness against a numerical search; symmetric cylinder against Merritt's ω_h; linear model polynomial against Merritt's closed form; <strong>transfer functions against an independently assembled state-space model (10⁻⁹)</strong>; velocity resonance at ω_h; <strong>nonlinear simulation steady speed within 0.2 % of the closed form</strong> and ringing frequency within 2 % of √(k/m)</td>
+</tr>
+<tr>
+<td><code>waterhammer</code></td>
+<td>Wave speed limits; <strong>MOC instantaneous closure reproduces the Joukowsky surge exactly</strong> and the square wave of period 4L/a; steady state preserved with friction; slow closure below Joukowsky and Michaud formula</td>
+</tr>
+</tbody>
+</table>
+<h2 id="notes-on-data-and-models">Notes on data and models</h2>
+<ul>
+<li><strong>Viscosity index.</strong> ASTM D2270 Table 1 (L and H from 2 to 70 cSt) is not
+  reproduced. Between published anchor points of the table, L and H are
+  interpolated with a monotone cubic in log-log space. This reproduces the
+  standard's worked example within 0.4 % in L and H and to the same rounded
+  VI. Above 70 cSt the standard's equations are used exactly. For an exact
+  ASTM value pass <code>L</code> and <code>H</code> from the table.</li>
+<li><strong>Fitting K values.</strong> Globe valve 10, gate valve 0.19, standard elbow 0.9,
+  90° elbow 0.75 and ball check valve 4.0 are the values used in Esposito's
+  examples; 45° elbow 0.42, long sweep 0.60, close return 2.2 and tee 0.6/1.8
+  are standard pipe-fitting values. Manufacturer data should be preferred.</li>
+<li><strong>Nitrogen.</strong> <code>nitrogen_z</code> is a 28-coefficient correlation fitted to the
+  reference equation of state of Span et al. (2000) over 213–393 K and
+  0.1–70 MPa. Outside that range it raises an error; the Peng–Robinson
+  alternative is available but is 1–5 % in error at accumulator pressures.</li>
+<li><strong>Rod buckling.</strong> The Euler/Johnson column ignores the barrel and the
+  clearances of the rod bushing and piston. For long strokes, compare with
+  ISO/TR 13327 or the manufacturer's charts.</li>
+<li><strong>Effective bulk modulus.</strong> The entrained-air model is the compression-only
+  model (no air dissolution). Below a few tens of bar, real systems can be
+  stiffer than predicted because air dissolves.</li>
+<li><strong>Friction-factor transition.</strong> Between Re 2000 and 4000 the friction
+  factor is interpolated linearly between the laminar and turbulent branches.
+  This is an engineering convention for a region where real flow is
+  unpredictable.</li>
+</ul>
+<h2 id="book-rounding">Book rounding</h2>
+<p>Several Esposito answers were computed with rounded intermediate values.
+Where the unrounded result differs, the tests use a tolerance that covers
+the book's rounding and say so in a comment. Examples: 5-2 (55.2 against
+55.3 L/min), 5-8 (81.7 % against 81.6 %) and 13-12 (1.91 scfm, printed as 2).</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
