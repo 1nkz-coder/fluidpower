@@ -11,6 +11,7 @@ Created and maintained by **Brakohiapa Amoako Kofi** ([@1nkz-coder](https://gith
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 [![PyPI](https://img.shields.io/pypi/v/fluidpower)](https://pypi.org/project/fluidpower/)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25432975.svg)](https://doi.org/10.5281/zenodo.25432975)
 
 ## Why
 
@@ -116,7 +117,7 @@ If you use `fluidpower` in research or teaching, please cite it. GitHub's
 
 > Brakohiapa, A. K. (2026). *fluidpower: hydraulic and pneumatic fluid power
 > calculations in Python* (Version 1.0.1) [Computer software].
-> https://github.com/1nkz-coder/fluidpower
+> https://doi.org/10.5281/zenodo.25432975
 
 ## License
 

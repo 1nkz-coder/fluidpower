@@ -5,6 +5,7 @@ type: software
 authors:
   - family-names: "Brakohiapa"
     given-names: "Amoako Kofi"
+doi: "10.5281/zenodo.25432975"
 repository-code: "https://github.com/1nkz-coder/fluidpower"
 url: "https://1nkz-coder.github.io/fluidpower"
 license: MIT
