@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use fluidpower in your work, please cite it as below."
+title: "fluidpower: hydraulic and pneumatic fluid power calculations in Python"
+type: software
+authors:
+  - family-names: "Brakohiapa"
+    given-names: "Amoako Kofi"
+repository-code: "https://github.com/1nkz-coder/fluidpower"
+url: "https://1nkz-coder.github.io/fluidpower"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-19"
+keywords:
+  - fluid power
+  - hydraulics
+  - pneumatics
+  - mechanical engineering

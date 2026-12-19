@@ -1,0 +1,20 @@
+{
+  "title": "fluidpower: hydraulic and pneumatic fluid power calculations in Python",
+  "description": "Python library for fluid power engineering: hydraulic fluid properties (ISO VG, ASTM D341, ASTM D2270, bulk modulus with entrained air), orifices and leakage, lines and fittings, pumps, motors and hydrostatic transmissions, cylinders and speed-control circuits, valves and spool valve coefficients, accumulators with real-gas nitrogen, heat load, ISO 4406 contamination codes, pneumatics (ISO 6358), actuator dynamics and water hammer.",
+  "creators": [
+    {
+      "name": "Brakohiapa, Amoako Kofi"
+    }
+  ],
+  "license": "MIT",
+  "upload_type": "software",
+  "keywords": [
+    "fluid power",
+    "hydraulics",
+    "pneumatics",
+    "mechanical engineering",
+    "accumulator",
+    "water hammer",
+    "python"
+  ]
+}

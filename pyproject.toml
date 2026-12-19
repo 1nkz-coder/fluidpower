@@ -1,0 +1,53 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fluidpower"
+version = "1.0.0"
+description = "Hydraulic and pneumatic fluid power calculations in Python: fluids, orifices, lines, pumps, motors, cylinders, valves, accumulators, contamination, pneumatics and system dynamics."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Brakohiapa Amoako Kofi" }]
+maintainers = [{ name = "Brakohiapa Amoako Kofi" }]
+keywords = [
+    "fluid power", "hydraulics", "pneumatics", "mechanical engineering", "hydraulic cylinder",
+    "hydraulic pump", "valves", "accumulator", "ISO 4406", "water hammer",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Education",
+    "Intended Audience :: Manufacturing",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = ["numpy>=1.23", "scipy>=1.9"]
+
+[project.optional-dependencies]
+units = ["pint>=0.22"]
+plot = ["matplotlib>=3.6"]
+dev = ["pytest>=7", "pint>=0.22", "matplotlib>=3.6", "ruff", "mypy"]
+docs = ["mkdocs>=1.5,<2", "mkdocs-material", "mkdocstrings[python]"]
+
+[project.urls]
+Homepage = "https://github.com/1nkz-coder/fluidpower"
+Documentation = "https://1nkz-coder.github.io/fluidpower"
+Issues = "https://github.com/1nkz-coder/fluidpower/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fluidpower"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B"]
+# Single-letter engineering symbols (I, l) are kept as in the literature
+ignore = ["E741", "E743", "E731"]
